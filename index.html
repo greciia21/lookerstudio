@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap" rel="stylesheet">
+    <title>Banner</title>
+    <style>
+        html, body {
+            height: 95%;
+            margin: 0;
+            padding: 0;
+            background: transparent;
+        }
+        #banner {
+            font-family: "Montserrat", sans-serif;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .caja {
+            background-color: #ffffff;
+            border-radius: 50px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            padding: 2vmin 5vmin;
+            max-width: 90%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        #texto {
+            font-size: 4vmin;
+            font-weight: 600;
+            color: #000000;
+        }
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background-color: #000000;
+            margin-left: 3px;
+            vertical-align: middle;
+            animation: parpadeo 0.8s infinite;
+        }
+        @keyframes parpadeo {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div id="banner">
+        <div class="caja">
+            <span id="texto"></span><span class="cursor"></span>
+        </div>
+    </div>
+    <script>
+        var frases = [
+            "Entrega en Alameda GRATIS",
+            "Envío a todo el Perú"
+        ];
+        var velocidadEscribir = 80;
+        var velocidadBorrar = 40;
+        var pausa = 1800;
+
+        var indiceFrase = 0;
+        var indiceLetra = 0;
+        var borrando = false;
+        var elemento = document.getElementById("texto");
+
+        function escribir() {
+            var frase = frases[indiceFrase];
+
+            if (!borrando) {
+                indiceLetra++;
+                elemento.textContent = frase.substring(0, indiceLetra);
+
+                if (indiceLetra === frase.length) {
+                    borrando = true;
+                    setTimeout(escribir, pausa);
+                    return;
+                }
+                setTimeout(escribir, velocidadEscribir);
+            } else {
+                indiceLetra--;
+                elemento.textContent = frase.substring(0, indiceLetra);
+
+                if (indiceLetra === 0) {
+                    borrando = false;
+                    indiceFrase = (indiceFrase + 1) % frases.length;
+                    setTimeout(escribir, 500);
+                    return;
+                }
+                setTimeout(escribir, velocidadBorrar);
+            }
+        }
+
+        function ajustarTamano() {
+            var alto = document.getElementById("banner").offsetHeight;
+            var ancho = document.getElementById("banner").offsetWidth;
+            var base = Math.min(alto * 0.35, ancho / 18);
+            elemento.style.fontSize = base + "px";
+        }
+
+        window.addEventListener("load", function() {
+            ajustarTamano();
+            escribir();
+        });
+        window.addEventListener("resize", ajustarTamano);
+    </script>
+</body>
+</html>
